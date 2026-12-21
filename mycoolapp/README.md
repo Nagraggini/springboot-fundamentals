@@ -12,6 +12,7 @@ Tartalomjegyzék
     - [Web réteg](#web-réteg)
     - [Teszt réteg](#teszt-réteg)
   - [Spring Projektek](#spring-projektek)
+  - [Maven](#maven)
 
 # 1. jejezet: Gyors talpaló
 
@@ -120,9 +121,31 @@ A Spring Test lehetőséget ad Servlet API-elemek és JNDI-hozzáférések mocko
 
 ## Spring Projektek
 
+A Spring Projects lényege, hogy a központi Spring Frameworkre épülő, különálló modulok (starterek / függőségek), amelyekből csak azt húzod be a pom.xml-be, amire az adott alkalmazásnak tényleg szüksége van:
+
+- Spring Cloud – elosztott rendszerek, service discovery, config, gateway minták
+- Spring Data – egységes adatelérési réteg (pl. JPA, MongoDB, Redis)
+- Spring Batch – nagyméretű, ütemezett kötegelt feldolgozás
+- Spring Security – autentikáció, autorizáció, JWT/OAuth2 védelem
+- Spring Web Services – SOAP-alapú webszolgáltatások
+- Spring LDAP – címtár-alapú azonosítás/elérés 
+- stb.  
+
+## Maven
+
+A start.spring.io-n keresztül létrehozott projektek valójában maven projektek.  
+
+**Mi az a Maven?**
+Egy projekt menedzselő eszköz, a legnépszerűbb build menedzselő és függőségkezelő eszköz. Letölti helyettünk a Spring, Hibernate stb JAR fájlokat és beállítja a build path/classpath-t. Ha nem lenne nekünk kéne felmennünk a weboldalakra és egyesével letölteni a jar fájlokat és manuálisan hozzáadni a saját build path-hoz. 
+
+Maven elérhetővé teszi ezeket a JAR fájlokat a fordítási/futási időben. Először lecsekkolja, hogy megvannak-e a fájlok a Maven Local Repository-ban a saját gépünkön, ha nincs, akkor a Maven Central Repository (remote)-ről szedi le a szükséges őket. 
+
+**Alkalmazás összeállítása és futtatása**
+
+Alkalmazás összeállítása és futtatásakor a maven kezeli az osztályokat/építési utat (build path) nekünk. 
+Alapja a konfig fájl, maven ennek megfelelően hozzáadjak a JAR fájlokat. Nem kell manuálisan bekonfigurálnunk a class path-t. 
 
 
-./mvnw spring-boot:run
 
-Következő: 010 
+Következő: 012
 
