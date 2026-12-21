@@ -7,9 +7,11 @@ Tartalomjegyzék
 - [1. jejezet: Gyors talpaló](#1-jejezet-gyors-talpaló)
   - [Spring célja](#spring-célja)
   - [Teljes kép a Spring Framework-ről](#teljes-kép-a-spring-framework-ről)
-  - [Infrastruktúra](#infrastruktúra)
-  - [Adat hozzáférési réteg](#adat-hozzáférési-réteg)
-  - [Web réteg](#web-réteg)
+    - [Infrastruktúra](#infrastruktúra)
+    - [Adat hozzáférési réteg](#adat-hozzáférési-réteg)
+    - [Web réteg](#web-réteg)
+    - [Teszt réteg](#teszt-réteg)
+  - [Spring Projektek](#spring-projektek)
 
 # 1. jejezet: Gyors talpaló
 
@@ -51,14 +53,14 @@ Core Container:
 - SpEL (Spring Expression Language,ezt a nyelvet használjuk a konfigban fájlokban és hivatkozik másik beans-re.)
 - Context (Tartja a beans-t a memóriában.)
 
-## Infrastruktúra
+### Infrastruktúra
 
 - AOP (Aspect Oriented Programming, deklaratív módon ad funkcionalitást az objektumokhoz. Loggolás, biztonság, tranzakciók, stb. Elég egy konfig, vagy annotóció és az előbb említett szolgáltatások egyiket elérhető az applikációban, pl.: loggolás.)
 - Aspects (Egy olyan különálló komponens, amely összefogja az adott keresztmetszeti funkcionalitáshoz tartozó logikát.)
 - Instrumentation (A Java alkalmazás futás közbeni megfigyelését és módosítását lehetővé tevő technológia.)
-- Messaging (Különböző alkalmazások vagy alkalmazásrészek közötti kommunikációt tesz lehetővé üzenetek segítségével.)
+- Messaging (Különböző alkalmazások vagy alkalmazásrészek közötti kommunikációt tesz lehetővé üzenetek segítségével.) JMX (Java Management Extensions): Java-alkalmazások menedzselésére és monitorozására szolgáló technológia.
 
-## Adat hozzáférési réteg
+### Adat hozzáférési réteg
 
 Kommunikál az adatbázissal (relációs, vagy NoSQL adatbázis).
 
@@ -67,13 +69,60 @@ Kommunikál az adatbázissal (relációs, vagy NoSQL adatbázis).
 - Transactions (Kapunk tranzakció támogatást. Ez teszi nehezen használhatóvá az AOP-t a háttérben. Csinálhatod ezt nagyon egyszerű módon akár. Használhatjuk a tranzakciókat metódusokkal, adatbázis hívásokkal meg amivel szeretnénk, nagyon rugalmas. Nagyon sok másik projekt a világon és a weben használja a Spring transaction manager-t.)
 - OXM || JSM (Java Message Service, üzeneteket küld az üzenet sorba aszinktron módon. Központi résza Java EE-nek. 50 %-al kevesebb kódot kell írnunk)
 
-## Web réteg
+### Web réteg
 
-- Servler
-- WebSocket
-- Web
+Minden kapcsoló osztály alapja a Spring MVC framework-nek. Használhatjuk a Spring Core-t webalkalmazások készítésére, és szintén használhatjuk a Spring Controllers és a Spring View-t. Szóval rendelkezésünkre áll az egész MVC réteg. 
+
+A Spring MVC segítségével rendelkezésünkre áll:
+- Controller: fogadja és feldolgozza a HTTP-kéréseket.
+- Model: tárolja a megjelenítéshez szükséges adatokat.
+- View: megjeleníti az adatokat a felhasználónak.
+
+Főbb modulok:
+- Servler (A Java Servlet API-ra épülő webes alkalmazások fejlesztését támogatja. A Spring MVC is erre épül.)
+- WebSocket (Kétirányú, folyamatos kommunikációt tesz lehetővé a kliens és a szerver között.)
+- Web (Alapvető webes funkciókat biztosít, például HTTP-kommunikációt, webes integrációt és távoli elérést.)
+
+Vannak itt még egyéb más modulok is, ahol tudunk kommunikálni különböző webes technológiákkal, mint például más keretrendszerekkel: JFS, vagy Strut, de nekünk elég a Spring MVC. Ezek azonban nem szükségesek ahhoz, hogy Spring MVC-alapú alkalmazást fejlesszünk.
+
+**Mit jelent a Web modulnál a távoli kommunikáció?**
+
+A Spring Web támogatja, hogy külső kliensek kommunikáljanak a Spring alkalmazással.
+
+Például:
+- Egy böngésző HTTP-kérést küld a Spring Boot alkalmazásnak.
+- Egy mobilalkalmazás REST API-n keresztül lekérdezi a felhasználó adatait.
+- Egy másik szerver kommunikál a Spring alkalmazással.
+
+A kommunikáció történhet például HTTP-n vagy bizonyos esetekben RPC-alapú megoldásokkal.
+
+RPC (Remote Procedure Call): távoli eljáráshívás. Lehetővé teszi, hogy egy másik gépen futó program úgy hívjon meg egy műveletet, mintha az helyben történne.
+
+Distributed Computing (elosztott számítástechnika): olyan működés, amikor több, hálózaton keresztül összekapcsolt számítógép vagy szolgáltatás együtt végez feladatokat.
+
+### Teszt réteg
+
+Támogatja a Test-Driver-Development-t (TDD), vagyis a tesztvezérelt fejlesztést. Ennek lényege, hogy először megírjuk a tesztet, majd elkészítjük azt a kódot, amely teljesíti a tesztet. 
+
+- Unit (Egységteszt. Egy kisebb kódrészletet, például egy metódust vagy osztályt tesztelünk, a többi függőséget gyakran Mock objektumokkal helyettesítjük.)
+- Integration (Integrációs teszt. Több komponens együttműködését teszteljük, például a Controller, Service és Repository rétegek működését.)
+- Mock (Egy valódi objektumot helyettesítő tesztobjektum, amely előre meghatározott viselkedést vagy válaszokat biztosít.)
+
+**Mit jelent a konténeren kívüli tesztelés?**
+
+Azt jelenti, hogy a teszteléshez nem feltétlenül kell elindítani a teljes Spring konténert.
+
+Például:
+- Egy Service osztályt önmagában tesztelünk.
+- A Repository helyett Mock objektumot használunk.
+- Nem kell valódi adatbázis-kapcsolatot létrehoznunk.
+A Spring Test lehetőséget ad Servlet API-elemek és JNDI-hozzáférések mockolására is.
+
+## Spring Projektek
+
+
 
 ./mvnw spring-boot:run
 
-Következő: 009 közepe
+Következő: 010 
 
