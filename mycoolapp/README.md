@@ -13,6 +13,7 @@ Tartalomjegyzék
     - [Teszt réteg](#teszt-réteg)
   - [Spring Projektek](#spring-projektek)
   - [Maven](#maven)
+    - [Maven könyvtár struktúra](#maven-könyvtár-struktúra)
 
 # 1. jejezet: Gyors talpaló
 
@@ -145,7 +146,26 @@ Maven elérhetővé teszi ezeket a JAR fájlokat a fordítási/futási időben. 
 Alkalmazás összeállítása és futtatásakor a maven kezeli az osztályokat/építési utat (build path) nekünk. 
 Alapja a konfig fájl, maven ennek megfelelően hozzáadjak a JAR fájlokat. Nem kell manuálisan bekonfigurálnunk a class path-t. 
 
+### Maven könyvtár struktúra
+
+pom.xml a bevásárló lista kb.
+
+| Könyvtár             | Leírás                                                                  |
+| :------------------- | :---------------------------------------------------------------------- |
+| `src/main/java`      | A java forráskódunk.                                                    |
+| `src/main/resources` | Az app által használt tulajdonságok/konfigurációs fájlok.               |
+| `src/main/webapp`    | JSP-fájlok és webes konfigurációs fájlok, egyéb webes állományok (képek, CSS, JS stb.) |
+| `src/test`           | Kód és tulajdonságok egységtesztelése.                                  |
+| `target`             | A lefordított kód célkönyvtára. A Maven automatikusan létrehozza.       |
+```[cite: 1]
+
+A JSP (JavaServer Pages) egy Java-alapú technológia, amellyel dinamikus weboldalakat lehet létrehozni a szerveroldalon. A Spring Boot projektekben a JSP-hez hasonló szerepet tölt be a Thymeleaf.
+
+- JSP: Java-alapú szerveroldali sablontechnológia.
+- Thymeleaf: modern szerveroldali sablonmotor, amely jól integrálható a Spring Boot alkalmazásokkal.
+
+A standard könyvtár struktúra segít, hogy átláthatóbb legyen a projektünk és az IDE (Integrated Development Environmet) könnyen tujda importálni/olvasni a maven projektünket.
 
 
-Következő: 012
+Következő: 013
 
