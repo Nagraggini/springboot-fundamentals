@@ -11,7 +11,8 @@
 	<groupId>com.nagraggini.springboot.demo</groupId>
 	<artifactId>mycoolapp</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<packaging>jar</packaging>
+	<name>mycoolapp</name>
 	<description/>
 	<url/>
 	<licenses>

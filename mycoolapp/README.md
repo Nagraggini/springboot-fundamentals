@@ -14,6 +14,8 @@ Tartalomjegyzék
   - [Spring Projektek](#spring-projektek)
   - [Maven](#maven)
     - [Maven könyvtár struktúra](#maven-könyvtár-struktúra)
+    - [Maven kulcs koncepció](#maven-kulcs-koncepció)
+      - [POM](#pom)
 
 # 1. jejezet: Gyors talpaló
 
@@ -150,6 +152,7 @@ Alapja a konfig fájl, maven ennek megfelelően hozzáadjak a JAR fájlokat. Nem
 
 pom.xml a bevásárló lista kb.
 
+```[cite: 1]
 | Könyvtár             | Leírás                                                                  |
 | :------------------- | :---------------------------------------------------------------------- |
 | `src/main/java`      | A java forráskódunk.                                                    |
@@ -157,7 +160,7 @@ pom.xml a bevásárló lista kb.
 | `src/main/webapp`    | JSP-fájlok és webes konfigurációs fájlok, egyéb webes állományok (képek, CSS, JS stb.) |
 | `src/test`           | Kód és tulajdonságok egységtesztelése.                                  |
 | `target`             | A lefordított kód célkönyvtára. A Maven automatikusan létrehozza.       |
-```[cite: 1]
+```
 
 A JSP (JavaServer Pages) egy Java-alapú technológia, amellyel dinamikus weboldalakat lehet létrehozni a szerveroldalon. A Spring Boot projektekben a JSP-hez hasonló szerepet tölt be a Thymeleaf.
 
@@ -166,6 +169,70 @@ A JSP (JavaServer Pages) egy Java-alapú technológia, amellyel dinamikus webold
 
 A standard könyvtár struktúra segít, hogy átláthatóbb legyen a projektünk és az IDE (Integrated Development Environmet) könnyen tujda importálni/olvasni a maven projektünket.
 
+### Maven kulcs koncepció
 
-Következő: 013
+#### POM
+
+POM fájl: Project Object Model, konfigurációs fájl a projektünkhöz. Alapvetően ez egy bevásárlólista. Megmondjuk, hogy milyen függőségre van szükségünk és ő megkeresi és biztosítja a számunkra. Mindig a gyökér könyvtárban helyezkedik el.
+
+pom.xml:
+- project meta data (Projekt neve, verziója, kimenő fájl típusa: JAR, WAR,... )
+- dependecies (Függőségek. Ez egy list, amire a szükségünk van a porjekthez, Spring, Hibernate stb.)
+- plug ins (Hozzáad egyedi feladatokat, pl elindítja azt hogy generáljon a projekt JUnit teszt jelentéseket stb.)
+  
+```xml
+<project ...>
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.nagraggini.springboot.demo</groupId>
+	<artifactId>mycoolapp</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
+	<name>mycoolapp</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<!-- add plugins for customization-->
+
+</project>
+```
+
+Projekt koordináték egyedivé teszik a projektet:
+```xml
+  <groupId>com.nagraggini.springboot.demo</groupId>
+	<artifactId>mycoolapp</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+```
+
+GroupId: Cégnév, vagy csoportnév.Visszafelé kell írni a domain nevet pl.: com.google
+ArtifactId: A projektneve. 
+Version: Verzió szám. pl.: 1.0.FINAL, vagy 1.0.SNAPSHOT
+  Snapshot jelentése, hogy épp aktív fejlesztés alatt áll a projekt. 
+  Könnyebben követhető, hogy tesztelve van-e, meg validálva van-e a projekt (DevOps best practice).
+
+A spring projekt függőségeinek is ugyanez a felépítése:
+```xml
+    <groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+```
+
+GAV=Group ID, Artifact ID, Version
+
+A különböző függéseket itt találod meg:
+- spring.io, hibernate.org stb.
+- search.maven.org (könnyebbik megközelítés) Ez a jobbik választás, mert nem kell felmenni 20 weboldalra, hogy megtaláld a különböző kiegészítőket, amikre szükséged van. 
+
+Következő: 014
 
